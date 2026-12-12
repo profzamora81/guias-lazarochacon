@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guía de Estudio No. 1 - Laboratorio I (I Bimestre)</title>
+  <title>Proceso de Mejoramiento — Guía de Estudio No. 1 - Laboratorio I (I Bimestre)</title>
   <style>
     :root {
       --primary: #0f2942;
@@ -681,7 +681,7 @@
         <img src="https://planificadoc.lazarochacon.edu.gt/logo-instituto.png" alt="Logo Instituto Industrial Central" onerror="this.style.display='none'" />
       </div>
       <h2>Registro del Estudiante</h2>
-      <p class="inst">Instituto Técnico Industrial &quot;General Lázaro Chacón González&quot;<br>4to. Bachillerato en ciencias y letras con orientación en computación — Laboratorio I (I Bimestre)</p>
+      <p class="inst">Instituto Técnico Industrial &quot;General Lázaro Chacón González&quot;<br>4to. Bachillerato en Ciencias y Letras con Orientación en Computación — Laboratorio I (I Bimestre)</p>
       <form id="student-form">
         <div class="form-group">
           <label for="st-carne">Clave o Número de Carné *</label>
@@ -691,7 +691,7 @@
           <label for="st-nombre">Nombre Completo (Apellidos y Nombres) *</label>
           <input type="text" id="st-nombre" required placeholder="Ej. Pérez López, Juan Carlos" />
         </div>
-        <button type="submit" class="btn-unlock">Ingresar a Guía de Estudio No. 1</button>
+        <button type="submit" class="btn-unlock">Ingresar a Proceso de Mejoramiento — Guía de Estudio No. 1</button>
       </form>
     </div>
   </div>
@@ -704,7 +704,7 @@
           <img src="https://planificadoc.lazarochacon.edu.gt/logo-instituto.png" alt="Logotipo Instituto Industrial Central" class="inst-logo" onerror="this.style.display='none'" />
           <div class="inst-title">
             <h1>Instituto Técnico Industrial &quot;General Lázaro Chacón González&quot;</h1>
-            <span>Docente: <strong>Erick Enrique Zamora Paz</strong> | 4to. Bachillerato en ciencias y letras con orientación en computación</span>
+            <span>Docente: <strong>Erick Enrique Zamora Paz</strong> | 4to. Bachillerato en Ciencias y Letras con Orientación en Computación</span>
           </div>
         </div>
         <div class="student-badge">
@@ -719,13 +719,13 @@
     <!-- ENCABEZADO OFICIAL PARA IMPRESIÓN -->
     <div class="print-only-header" id="print-official-header">
       <p><strong>INSTITUCIÓN:</strong> Instituto Técnico Industrial &quot;General Lázaro Chacón González&quot; | <strong>DOCENTE:</strong> Erick Enrique Zamora Paz</p>
-      <p><strong>ESTUDIANTE:</strong> <span id="print-nombre"></span> | <strong>CLAVE/CARNÉ:</strong> <span id="print-carne"></span> | <strong>GRADO:</strong> 4to. Bachillerato en ciencias y letras con orientación en computación | <strong>FECHA:</strong> <span id="print-fecha"></span></p>
+      <p><strong>ESTUDIANTE:</strong> <span id="print-nombre"></span> | <strong>CLAVE/CARNÉ:</strong> <span id="print-carne"></span> | <strong>GRADO:</strong> 4to. Bachillerato en Ciencias y Letras con Orientación en Computación | <strong>FECHA:</strong> <span id="print-fecha"></span></p>
     </div>
 
     <!-- ENCUADRE CURRICULAR Y CALENDARIO -->
     <section class="encuadre-card">
       <div class="encuadre-header">
-        <span>ENCUADRE CURRICULAR CNB — GUÍA DE ESTUDIO NO. 1</span>
+        <span>ENCUADRE CURRICULAR CNB — PROCESO DE MEJORAMIENTO — GUÍA DE ESTUDIO NO. 1</span>
         <div class="date-picker-box">
           <label for="guia-fecha">Fecha de trabajo/entrega:</label>
           <input type="date" id="guia-fecha" data-save="guia_fecha" />
@@ -736,11 +736,11 @@
           <th>Subárea / Curso</th>
           <td>Laboratorio I</td>
           <th>Grado / Bimestre</th>
-          <td>4to. Bachillerato en ciencias y letras con orientación en computación — Primer Bimestre</td>
+          <td>4to. Bachillerato en Ciencias y Letras con Orientación en Computación — Primer Bimestre</td>
         </tr>
         <tr>
           <th>Semana / Actividad</th>
-          <td>Semana 1 — <strong>Guía de Estudio No. 1</strong></td>
+          <td>Semana 1 — <strong>Proceso de Mejoramiento — Guía de Estudio No. 1</strong></td>
           <th>Ponderación</th>
           <td><strong>10 puntos</strong> (5 actividades prácticas de 2 pts c/u)</td>
         </tr>
@@ -1023,10 +1023,14 @@ Paso 4 (Descarga PDF/JSON y entrega): ..."></textarea>
   <div class="save-toast" id="save-toast">✓ Progreso guardado automáticamente</div>
 
   <script>
-    const STORAGE_KEY = 'IIC_GLCG_Laboratorio_I_B1_S1_Guia_1';
+    const STORAGE_KEY = 'IIC_GLCG_MEJ_Laboratorio_I_B1_S1_Guia_1';
+    const GUIA_META = {"curso":"Laboratorio I","grado":"4to. Bachillerato en Ciencias y Letras con Orientación en Computación","bimestre":"B1","semana":1,"guia":"Guia_1","tema":"Definición de conceptos relacionados a las hojas de cálculo","competencia":"1. Utiliza el sistema operativo con ambiente gráfico en la creación de documentos y hojas de cálculo a los que inserta dibujos y gráficos con creatividad al realizar ejercicios prácticos en el laboratorio.","indicadorLogro":"1.1. Aplica las funciones del procesador de textos en la creación de documentos e inserción de dibujos y gráficos."};
+    const GUIA_PROMPTS = {"act1_prompt":"Actividad 1: Análisis Lógico (Entrada, Proceso y Salida): Analiza un ejercicio práctico de Definición de conceptos relacionados a las hojas de cálculo. Explica con tus palabras: a) Qué datos necesita recibir el programa (Entrada), b) Qué operaciones o reglas aplica (Proceso) y c) Qué resultado entrega al usuario (Salida). Incluye un diagrama o esquema sencillo.","act1_puntos":2,"act2_prompt":"Actividad 2: Práctica de Instrucciones y Comandos en Línea: Abre el editor en línea o terminal de Q4OS indicado en clase. Escribe 4 instrucciones, etiquetas o comandos esenciales de Definición de conceptos relacionados a las hojas de cálculo, indicando para qué sirve cada uno y qué efecto produce al ejecutarse.","act2_puntos":2,"act3_prompt":"Actividad 3: Comparación de Estructuras o Herramientas de Desarrollo: Compara dos conceptos o herramientas utilizadas en Definición de conceptos relacionados a las hojas de cálculo (por ejemplo: ejecución en editor en línea frente a instalación local, o dos estructuras lógicas vistas en clase). Redacta 3 diferencias claras sobre funcionamiento, ventajas y casos de uso.","act3_puntos":2,"act4_prompt":"Actividad 4: Taller Práctico de Organización de Carpetas y Archivos: Ingresa a tu Google Drive en el navegador de Q4OS, crea una carpeta principal llamada \"4to_Baco_TuNombre\" con 3 subcarpetas (\"Documentos\", \"Imagenes\" y \"Practicas\"), elabora un archivo de evidencia aplicando lo aprendido en la semana, expórtalo en PDF y escribe aquí el procedimiento paso a paso.","act4_puntos":2,"act5_prompt":"Actividad 5: Depuración de Errores y Respaldo en Classroom: Lee el \"Caso Práctico de Diagnóstico\" de la lección. Describe 4 pasos ordenados que seguirías en Q4OS para detectar un fallo de ejecución, verificar que funcione bien y respaldar tu trabajo en Google Drive y Classroom.","act5_puntos":2};
     let appState = {
+      meta: GUIA_META,
       student: { carne: '', nombre: '' },
       guia_fecha: '',
+      ...GUIA_PROMPTS,
       act1_text: '', act1_img: '',
       act2_text: '', act2_img: '',
       act3_text: '', act3_img: '',
@@ -1287,7 +1291,12 @@ Paso 4 (Descarga PDF/JSON y entrega): ..."></textarea>
 
     function downloadJSON() {
       saveState(false);
-      const dataStr = JSON.stringify(appState, null, 2);
+      const exportPayload = {
+        meta: GUIA_META,
+        ...GUIA_PROMPTS,
+        ...appState
+      };
+      const dataStr = JSON.stringify(exportPayload, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
