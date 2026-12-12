@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de Estudio No. 1 - TIC I (I Bimestre)</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1e4b7a;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --warning: #b45309;
+      --warning-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --radius: 10px;
+      --shadow: 0 4px 12px rgba(15, 41, 66, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    /* PANTALLA DE BLOQUEO INICIAL */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, var(--primary) 0%, #091929 100%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-card {
+      background: var(--surface);
+      max-width: 480px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+      border-top: 6px solid var(--accent);
+    }
+
+    .lock-logo-box {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .lock-logo-box img {
+      max-height: 76px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .lock-card h2 {
+      color: var(--primary);
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .lock-card p.inst {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary-light);
+    }
+
+    .btn-unlock {
+      width: 100%;
+      padding: 13px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-unlock:hover {
+      background: var(--primary-light);
+    }
+
+    /* ENCABEZADO INSTITUCIONAL */
+    header.main-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 20px;
+      border-bottom: 5px solid var(--accent);
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .inst-logo {
+      width: 64px;
+      height: 64px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 4px;
+      object-fit: contain;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+
+    .inst-title h1 {
+      font-size: 1.22rem;
+      letter-spacing: 0.3px;
+    }
+
+    .inst-title span {
+      font-size: 0.88rem;
+      opacity: 0.92;
+      display: block;
+    }
+
+    .student-badge {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-edit-student {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ENCUADRE CURRICULAR */
+    .encuadre-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin: 20px auto;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .encuadre-header {
+      background: #e2e8f0;
+      padding: 10px 18px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .date-picker-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .date-picker-box input[type="date"] {
+      border: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    table.encuadre-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.encuadre-table th, table.encuadre-table td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.encuadre-table th {
+      background: #f8fafc;
+      color: var(--primary);
+      width: 18%;
+      font-weight: 700;
+    }
+
+    /* NAVEGACIÓN POR PESTAÑAS */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1 1 auto;
+      min-width: 120px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      background: #f8fafc;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: #e2e8f0;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(15, 41, 66, 0.25);
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      background: #94a3b8;
+    }
+
+    .status-dot.done {
+      background: #22c55e;
+    }
+
+    /* CONTENIDO DE PESTAÑAS */
+    .tab-panel {
+      display: none;
+      background: var(--surface);
+      padding: 26px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2.section-title {
+      color: var(--primary);
+      font-size: 1.3rem;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge-status {
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .badge-pending {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border: 1px solid #f59e0b;
+    }
+
+    .badge-complete {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #22c55e;
+    }
+
+    /* CONTENIDO TEÓRICO */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .theory-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary-light);
+      border-radius: 8px;
+      padding: 15px;
+    }
+
+    .theory-card h3 {
+      color: var(--primary);
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .theory-card p, .theory-card ul {
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .theory-card ul {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .step-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 18px 0;
+    }
+
+    .step-box h4 {
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .glossary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .glossary-table th {
+      background: var(--primary);
+      color: #fff;
+      padding: 9px 12px;
+      text-align: left;
+    }
+
+    .glossary-table td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+    }
+
+    /* ACTIVIDADES PRÁCTICAS */
+    .activity-instructions {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 14px 16px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+      font-size: 0.93rem;
+    }
+
+    .field-label {
+      display: block;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 14px 0 6px;
+      font-size: 0.92rem;
+    }
+
+    textarea.work-input {
+      width: 100%;
+      min-height: 135px;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.93rem;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    textarea.work-input:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      background: #fff;
+    }
+
+    .image-upload-box {
+      margin-top: 14px;
+      padding: 14px;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .image-preview-container {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .image-preview-container img {
+      max-width: 100%;
+      max-height: 360px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .btn-remove-img {
+      margin-top: 8px;
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* AUDITORÍA Y RESPALDO */
+    .audit-list {
+      list-style: none;
+      margin: 16px 0;
+    }
+
+    .audit-item {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+    }
+
+    .audit-ok {
+      background: var(--success-bg);
+      border-color: #86efac;
+      color: #14532d;
+    }
+
+    .audit-warn {
+      background: var(--warning-bg);
+      border-color: #fcd34d;
+      color: #78350f;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn-action {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s;
+    }
+
+    .btn-action:hover {
+      opacity: 0.9;
+    }
+
+    .btn-save { background: var(--primary); color: #fff; }
+    .btn-json { background: #0369a1; color: #fff; }
+    .btn-import { background: #475569; color: #fff; }
+    .btn-print { background: var(--success); color: #fff; }
+
+    .classroom-notice {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--danger-bg);
+      border-left: 5px solid var(--danger);
+      color: #7f1d1d;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .save-toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      z-index: 5000;
+    }
+
+    .save-toast.show {
+      opacity: 1;
+    }
+
+    /* ENCABEZADO EXCLUSIVO DE IMPRESIÓN */
+    .print-only-header {
+      display: none;
+    }
+
+    /* ESTILOS DE IMPRESIÓN */
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+        font-size: 11pt;
+      }
+
+      #lock-screen, .tabs-nav, .btn-edit-student, .action-buttons, input[type="file"], .btn-remove-img, .save-toast {
+        display: none !important;
+      }
+
+      header.main-header {
+        background: #fff !important;
+        color: #000 !important;
+        border-bottom: 2px solid #000;
+        padding: 10px 0;
+      }
+
+      .inst-logo {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1;
+      }
+
+      .student-badge {
+        background: #f1f5f9 !important;
+        color: #000 !important;
+        border: 1px solid #000;
+      }
+
+      .print-only-header {
+        display: block;
+        border: 2px solid #000;
+        padding: 10px 14px;
+        margin-bottom: 14px;
+        background: #f8fafc;
+      }
+
+      .print-only-header p {
+        margin: 3px 0;
+        font-size: 10.5pt;
+      }
+
+      .encuadre-card, .tab-panel {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        margin-bottom: 18px;
+        page-break-inside: avoid;
+      }
+
+      .tab-panel {
+        display: block !important;
+        padding: 14px;
+      }
+
+      textarea.work-input {
+        border: 1px solid #64748b;
+        min-height: 80px;
+        height: auto;
+        background: #fff;
+        color: #000;
+      }
+
+      .image-preview-container img {
+        max-height: 260px;
+      }
+
+      .classroom-notice {
+        border: 2px solid #000;
+        background: #fff !important;
+        color: #000 !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BLOQUEO DE IDENTIFICACIÓN INICIAL -->
+  <div id="lock-screen">
+    <div class="lock-card">
+      <div class="lock-logo-box">
+        <img src="https://planificadoc.lazarochacon.edu.gt/logo-instituto.png" alt="Logo Instituto Industrial Central" onerror="this.style.display='none'" />
+      </div>
+      <h2>Registro del Estudiante</h2>
+      <p class="inst">Instituto Industrial Central &quot;General Lázaro Chacón González&quot;<br>4to. Bachillerato en Ciencias y Letras con Orientación en Diseño Gráfico — TIC I (I Bimestre)</p>
+      <form id="student-form">
+        <div class="form-group">
+          <label for="st-carne">Clave o Número de Carné *</label>
+          <input type="text" id="st-carne" required placeholder="Ej. Clave 15 o 2027-014" />
+        </div>
+        <div class="form-group">
+          <label for="st-nombre">Nombre Completo (Apellidos y Nombres) *</label>
+          <input type="text" id="st-nombre" required placeholder="Ej. Pérez López, Juan Carlos" />
+        </div>
+        <button type="submit" class="btn-unlock">Ingresar a Guía de Estudio No. 1</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ENCABEZADO INSTITUCIONAL -->
+  <header class="main-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-group">
+          <img src="https://planificadoc.lazarochacon.edu.gt/logo-instituto.png" alt="Logotipo Instituto Industrial Central" class="inst-logo" onerror="this.style.display='none'" />
+          <div class="inst-title">
+            <h1>Instituto Industrial Central &quot;General Lázaro Chacón González&quot;</h1>
+            <span>Docente: <strong>Erick Enrique Zamora Paz</strong> | 4to. Bachillerato en Ciencias y Letras con Orientación en Diseño Gráfico</span>
+          </div>
+        </div>
+        <div class="student-badge">
+          <div id="header-student-info">Estudiante no identificado</div>
+          <button type="button" class="btn-edit-student" onclick="openLockScreen()">Editar datos</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ENCABEZADO OFICIAL PARA IMPRESIÓN -->
+    <div class="print-only-header" id="print-official-header">
+      <p><strong>INSTITUCIÓN:</strong> Instituto Industrial Central &quot;General Lázaro Chacón González&quot; | <strong>DOCENTE:</strong> Erick Enrique Zamora Paz</p>
+      <p><strong>ESTUDIANTE:</strong> <span id="print-nombre"></span> | <strong>CLAVE/CARNÉ:</strong> <span id="print-carne"></span> | <strong>GRADO:</strong> 4to. Bachillerato en Ciencias y Letras con Orientación en Diseño Gráfico | <strong>FECHA:</strong> <span id="print-fecha"></span></p>
+    </div>
+
+    <!-- ENCUADRE CURRICULAR Y CALENDARIO -->
+    <section class="encuadre-card">
+      <div class="encuadre-header">
+        <span>ENCUADRE CURRICULAR CNB — GUÍA DE ESTUDIO NO. 1</span>
+        <div class="date-picker-box">
+          <label for="guia-fecha">Fecha de trabajo/entrega:</label>
+          <input type="date" id="guia-fecha" data-save="guia_fecha" />
+        </div>
+      </div>
+      <table class="encuadre-table">
+        <tr>
+          <th>Subárea / Curso</th>
+          <td>TIC I</td>
+          <th>Grado / Bimestre</th>
+          <td>4to. Bachillerato en Ciencias y Letras con Orientación en Diseño Gráfico — Primer Bimestre</td>
+        </tr>
+        <tr>
+          <th>Semana / Actividad</th>
+          <td>Semana 1 — <strong>Guía de Estudio No. 1</strong></td>
+          <th>Ponderación</th>
+          <td><strong>10 puntos</strong> (5 actividades prácticas de 2 pts c/u)</td>
+        </tr>
+        <tr>
+          <th>Tema Central</th>
+          <td colspan="3"><strong>Arquitectura del Computador Personal, Sistema Operativo y Gestión de Archivos</strong></td>
+        </tr>
+        <tr>
+          <th>Competencia (CNB)</th>
+          <td colspan="3">1. Explica las funciones básicas de un computador personal y su sistema operativo para una correcta operación.</td>
+        </tr>
+        <tr>
+          <th>Indicador de Logro</th>
+          <td colspan="3">1.1. Identifica las partes principales de un computador personal. (CPU, disco duro, dispositivos comunes de entrada/salida, tipos de memoria) 1.2. Maneja funciones básicas de un computador personal y su sistema operativo para una correcta operación 1.3. Usa el Sistema Operativo para gestionar carpetas (crea, renombra, copia, borra y mueve archivos). 1.4. Utiliza diferentes herramientas de productividad, para generar diversos tipos de documentos. 1.5. Aplica apropiadamente los conceptos básicos asociados con la tecnología informática</td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- NAVEGACIÓN POR PESTAÑAS -->
+    <nav class="tabs-nav" aria-label="Navegación de la guía">
+      <button class="tab-btn active" data-tab="tab-teoria">1. Lección Teórica</button>
+      <button class="tab-btn" data-tab="tab-act1"><span class="status-dot" id="dot-act1"></span> Act. 1 (2 pts)</button>
+      <button class="tab-btn" data-tab="tab-act2"><span class="status-dot" id="dot-act2"></span> Act. 2 (2 pts)</button>
+      <button class="tab-btn" data-tab="tab-act3"><span class="status-dot" id="dot-act3"></span> Act. 3 (2 pts)</button>
+      <button class="tab-btn" data-tab="tab-act4"><span class="status-dot" id="dot-act4"></span> Act. 4 (2 pts)</button>
+      <button class="tab-btn" data-tab="tab-act5"><span class="status-dot" id="dot-act5"></span> Act. 5 (2 pts)</button>
+      <button class="tab-btn" data-tab="tab-revisar">Revisar Entrega</button>
+      <button class="tab-btn" data-tab="tab-respaldo">Respaldo / PDF</button>
+    </nav>
+
+    <!-- PESTAÑA 1: LECCIÓN TEÓRICA -->
+    <section id="tab-teoria" class="tab-panel active">
+      <h2 class="section-title">Arquitectura del Computador Personal, Sistema Operativo y Gestión de Archivos: Identificación, Función y Aplicación Técnica</h2>
+      <p>En el estudio técnico de &quot;Arquitectura del Computador Personal, Sistema Operativo y Gestión de Archivos&quot; dentro de TIC I, el estudiante domina el funcionamiento del computador personal, la administración eficiente del sistema operativo, la organización jerárquica de archivos y el uso profesional de herramientas digitales de productividad.</p>
+
+      <div class="theory-grid">
+        
+        <div class="theory-card">
+          <h3>1. Arquitectura del Computador y Sistema Operativo (Arquitectura del Computador Personal, Sistema Operativo y Gestión de Archivos)</h3>
+          <p>Comprende la relación entre hardware (CPU, memoria RAM/ROM, almacenamiento y periféricos de entrada/salida) y el sistema operativo gráfico para ejecutar tareas con precisión y orden.</p>
+          <ul><li>Competencia CNB vinculada: 1. Explica las funciones básicas de un computador personal y su sistema operativo para una correcta operación.</li></ul>
+        </div>
+
+        <div class="theory-card">
+          <h3>2. Entorno de Trabajo y Gestión de Archivos</h3>
+          <p>Operaciones y recursos esenciales que intervienen en Arquitectura del Computador Personal, Sistema Operativo y Gestión de Archivos dentro del laboratorio:</p>
+          <ul><li>Identificación de componentes internos y periféricos de entrada, salida y almacenamiento.</li><li>Creación, renombrado, copia, movimiento y respaldo estructurado de carpetas y archivos.</li><li>Uso de propiedades del sistema, administrador de tareas y herramientas de productividad.</li></ul>
+        </div>
+
+        <div class="theory-card">
+          <h3>3. Estándares de Formato, Accesibilidad e Interoperabilidad</h3>
+          <p>Para compartir productos de Arquitectura del Computador Personal, Sistema Operativo y Gestión de Archivos sin pérdida de información se aplican normas de nomenclatura de archivos, estilos jerárquicos, compatibilidad multiplataforma y exportación en formatos abiertos o PDF.</p>
+          <ul><li>Indicador de logro esperado: 1.1. Identifica las partes principales de un computador personal. (CPU, disco duro, dispositivos comunes de entrada/salida, tipos de memoria) 1.2. Maneja funciones básicas de un computador personal y su sistema operativo para una correcta operación 1.3. Usa el Sistema Operativo para gestionar carpetas (crea, renombra, copia, borra y mueve archivos). 1.4. Utiliza diferentes herramientas de productividad, para generar diversos tipos de documentos. 1.5. Aplica apropiadamente los conceptos básicos asociados con la tecnología informática</li></ul>
+        </div>
+
+        <div class="theory-card">
+          <h3>4. Seguridad Digital y Buenas Prácticas de Gestión</h3>
+          <p>Aplica hábitos de respaldo periódico, control de versiones, privacidad de datos, protección contra enlaces maliciosos y uso ético de fuentes digitales en cada actividad de TIC I.</p>
+          
+        </div>
+
+        <div class="theory-card">
+          <h3>5. Verificación de Integridad y Presentación Final</h3>
+          <p>Antes de entregar cualquier archivo o recurso de Arquitectura del Computador Personal, Sistema Operativo y Gestión de Archivos, verifica ortografía, enlaces activos, visualización en vista previa de impresión y correcta estructura de carpetas.</p>
+          
+        </div>
+
+        <div class="theory-card">
+          <h3>6. Solución de Incidencias Frecuentes de Usuario</h3>
+          <p>Identificación rápida de problemas como pérdida de formato entre versiones, rutas de archivo extraviadas, archivos pesados sin comprimir o permisos de acceso mal configurados.</p>
+          
+        </div>
+      </div>
+
+      <div class="step-box">
+        <h4>Protocolo Técnico Paso a Paso</h4>
+        <ol style="padding-left: 20px; font-size: 0.92rem;">
+          <li>Planificación de la Estructura: Definir el objetivo del documento o carpeta digital sobre Arquitectura del Computador Personal, Sistema Operativo y Gestión de Archivos y organizar la información.</li>
+<li>Configuración del Entorno Digital: Preparar directorios, propiedades del sistema o parámetros base correspondientes a Arquitectura del Computador Personal, Sistema Operativo y Gestión de Archivos.</li>
+<li>Desarrollo y Procesamiento: Aplicar las herramientas técnicas de administración de archivos, edición o productividad según los requerimientos.</li>
+<li>Revisión Funcional y Ortográfica: Validar que todos los archivos, rutas y vistas previas funcionen correctamente.</li>
+<li>Exportación y Respaldo: Guardar el archivo en formato editable y PDF siguiendo la nomenclatura oficial.</li>
+        </ol>
+      </div>
+
+      <h3 style="color: var(--primary); margin-top: 18px;">Glosario Técnico de Referencia</h3>
+      <table class="glossary-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Término / Componente</th>
+            <th>Definición Operativa y Función</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+          <tr>
+            <td><strong>CPU y Memoria RAM</strong></td>
+            <td>Unidad central de procesamiento que ejecuta instrucciones y memoria temporal de acceso rápido para programas activos.</td>
+          </tr>
+
+          <tr>
+            <td><strong>Sistema Operativo</strong></td>
+            <td>Software base que administra el hardware, la interfaz gráfica, la memoria y el sistema de archivos.</td>
+          </tr>
+
+          <tr>
+            <td><strong>Periféricos de E/S</strong></td>
+            <td>Dispositivos externos que permiten ingresar datos (teclado, ratón, escáner) o mostrar resultados (monitor, impresora).</td>
+          </tr>
+
+          <tr>
+            <td><strong>Jerarquía de Carpetas</strong></td>
+            <td>Estructura ordenada de directorios y subdirectorios para clasificar, localizar y respaldar información.</td>
+          </tr>
+
+          <tr>
+            <td><strong>Evidencia de Desempeño</strong></td>
+            <td>Archivo digital y captura de ejecución que demuestran el dominio de la competencia CNB.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="theory-card" style="margin-top: 18px; border-left-color: var(--accent);">
+        <h3>Caso Práctico de Diagnóstico en Taller</h3>
+        <p><strong>Situación:</strong> Durante una práctica de TIC I sobre &quot;Arquitectura del Computador Personal, Sistema Operativo y Gestión de Archivos&quot;, el archivo entregado pierde su formato al abrirse en otro equipo y supera el tamaño permitido para enviarse por plataforma.<br>
+        <strong>Análisis Técnico:</strong> 1) Aplicar estilos normalizados y fuentes estándar compatibles. 2) Comprimir imágenes insertadas a resolución web/documento. 3) Exportar una versión final en PDF manteniendo el respaldo editable.</p>
+      </div>
+    </section>
+
+    
+    <!-- ACTIVIDAD 1 -->
+    <section id="tab-act1" class="tab-panel">
+      <h2 class="section-title">
+        <span>Actividad 1: Explorando mi Computadora en el Laboratorio (Q4OS)</span>
+        <span class="badge-status badge-pending" id="badge-act1">PENDIENTE</span>
+      </h2>
+      <div class="activity-instructions">
+        <strong>Instrucciones (2 pts):</strong> En la computadora con sistema Q4OS que estás usando en el laboratorio, revisa qué componentes tiene (abre el Centro de Control / Información del Sistema o escribe &quot;lscpu&quot; y &quot;free -h&quot; en la terminal). Explica con tus propias palabras para qué sirven 5 partes principales que identificaste (procesador, memoria RAM, disco duro, monitor y teclado/ratón) y sube una captura de pantalla donde se vean esos datos.
+      </div>
+      <label class="field-label" for="input-act1">Desarrollo técnico de la Actividad 1:</label>
+      <textarea id="input-act1" class="work-input" data-save="act1_text" placeholder="1. Procesador (CPU): ...
+2. Memoria RAM: ...
+3. Disco Duro / Almacenamiento: ...
+4. Monitor (salida): ...
+5. Teclado y ratón (entrada): ..."></textarea>
+
+      <div class="image-upload-box">
+        <label class="field-label" style="margin-top:0;" for="file-act1">Evidencia visual / Captura de pantalla de la información del sistema en Q4OS o de la terminal mostrando procesador y memoria RAM.:</label>
+        <input type="file" id="file-act1" accept="image/*" onchange="handleImageUpload(this, 'act1_img')" />
+        <div class="image-preview-container" id="preview-wrap-act1_img">
+          <img id="preview-act1_img" alt="Vista previa Actividad 1" />
+          <button type="button" class="btn-remove-img" onclick="removeImage('act1_img')">Eliminar imagen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 2 -->
+    <section id="tab-act2" class="tab-panel">
+      <h2 class="section-title">
+        <span>Actividad 2: Practicando Atajos y Herramientas en Q4OS</span>
+        <span class="badge-status badge-pending" id="badge-act2">PENDIENTE</span>
+      </h2>
+      <div class="activity-instructions">
+        <strong>Instrucciones (2 pts):</strong> Pon a prueba 4 acciones básicas en tu computadora del laboratorio: 1) Abrir el gestor de archivos de Q4OS, 2) Crear y cambiar el nombre a una carpeta con la tecla F2, 3) Abrir el monitor de procesos (Ctrl + Esc) y 4) Tomar una captura de pantalla. Describe qué teclas o pasos usaste en cada una y qué ocurrió en la pantalla.
+      </div>
+      <label class="field-label" for="input-act2">Desarrollo técnico de la Actividad 2:</label>
+      <textarea id="input-act2" class="work-input" data-save="act2_text" placeholder="1. Abrir el gestor de archivos de Q4OS: ...
+2. Crear y renombrar una carpeta (F2): ...
+3. Abrir el monitor de procesos (Ctrl + Esc): ...
+4. Tomar una captura de pantalla: ..."></textarea>
+
+      <div class="image-upload-box">
+        <label class="field-label" style="margin-top:0;" for="file-act2">Evidencia visual / Captura de pantalla del gestor de archivos o del monitor de procesos abierto en Q4OS.:</label>
+        <input type="file" id="file-act2" accept="image/*" onchange="handleImageUpload(this, 'act2_img')" />
+        <div class="image-preview-container" id="preview-wrap-act2_img">
+          <img id="preview-act2_img" alt="Vista previa Actividad 2" />
+          <button type="button" class="btn-remove-img" onclick="removeImage('act2_img')">Eliminar imagen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 3 -->
+    <section id="tab-act3" class="tab-panel">
+      <h2 class="section-title">
+        <span>Actividad 3: ¿Guardar en la Computadora o en Google Drive?</span>
+        <span class="badge-status badge-pending" id="badge-act3">PENDIENTE</span>
+      </h2>
+      <div class="activity-instructions">
+        <strong>Instrucciones (2 pts):</strong> Compara guardar tus trabajos en el disco local de la computadora del laboratorio frente a guardarlos en Google Drive. Escribe 3 diferencias prácticas: a) qué pasa si en la siguiente clase te sientas en otra máquina, b) qué ocurre con tus archivos si se reinicia el equipo, y c) qué ventajas te da trabajar en línea con las herramientas de Google.
+      </div>
+      <label class="field-label" for="input-act3">Desarrollo técnico de la Actividad 3:</label>
+      <textarea id="input-act3" class="work-input" data-save="act3_text" placeholder="1. Si me siento en otra computadora en la próxima clase: ...
+2. Si se reinicia o limpia el equipo del laboratorio: ...
+3. Ventajas de trabajar en línea con herramientas de Google: ..."></textarea>
+
+      <div class="image-upload-box">
+        <label class="field-label" style="margin-top:0;" for="file-act3">Evidencia visual / Captura de pantalla de tu unidad de Google Drive abierta en el navegador del laboratorio.:</label>
+        <input type="file" id="file-act3" accept="image/*" onchange="handleImageUpload(this, 'act3_img')" />
+        <div class="image-preview-container" id="preview-wrap-act3_img">
+          <img id="preview-act3_img" alt="Vista previa Actividad 3" />
+          <button type="button" class="btn-remove-img" onclick="removeImage('act3_img')">Eliminar imagen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 4 -->
+    <section id="tab-act4" class="tab-panel">
+      <h2 class="section-title">
+        <span>Actividad 4: Taller Práctico de Organización de Carpetas y Archivos</span>
+        <span class="badge-status badge-pending" id="badge-act4">PENDIENTE</span>
+      </h2>
+      <div class="activity-instructions">
+        <strong>Instrucciones (2 pts):</strong> Ingresa a tu Google Drive en el navegador de Q4OS, crea una carpeta principal llamada &quot;4to_Baco_TuNombre&quot; con 3 subcarpetas (&quot;Documentos&quot;, &quot;Imagenes&quot; y &quot;Practicas&quot;), elabora un archivo de evidencia aplicando lo aprendido en la semana, expórtalo en PDF y escribe aquí el procedimiento paso a paso.
+      </div>
+      <label class="field-label" for="input-act4">Desarrollo técnico de la Actividad 4:</label>
+      <textarea id="input-act4" class="work-input" data-save="act4_text" placeholder="1. Ubicación donde creé la carpeta principal: ...
+2. Cómo creé y nombré las 3 subcarpetas: ...
+3. Archivo que guardé dentro y cómo comprobé su ruta: ..."></textarea>
+
+      <div class="image-upload-box">
+        <label class="field-label" style="margin-top:0;" for="file-act4">Evidencia visual / Captura de pantalla del producto final desarrollado y estructura de carpetas.:</label>
+        <input type="file" id="file-act4" accept="image/*" onchange="handleImageUpload(this, 'act4_img')" />
+        <div class="image-preview-container" id="preview-wrap-act4_img">
+          <img id="preview-act4_img" alt="Vista previa Actividad 4" />
+          <button type="button" class="btn-remove-img" onclick="removeImage('act4_img')">Eliminar imagen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVIDAD 5 -->
+    <section id="tab-act5" class="tab-panel">
+      <h2 class="section-title">
+        <span>Actividad 5: Revisión Final y Entrega Segura en Google Classroom</span>
+        <span class="badge-status badge-pending" id="badge-act5">PENDIENTE</span>
+      </h2>
+      <div class="activity-instructions">
+        <strong>Instrucciones (2 pts):</strong> Antes de terminar la clase en una computadora compartida del laboratorio, escribe 4 pasos ordenados que debes cumplir para asegurarte de que tu guía quede respaldada en Google Drive, descargada en PDF + JSON, subida a Google Classroom y que tu cuenta de Google quede cerrada en el navegador.
+      </div>
+      <label class="field-label" for="input-act5">Desarrollo técnico de la Actividad 5:</label>
+      <textarea id="input-act5" class="work-input" data-save="act5_text" placeholder="Paso 1 (Respaldar en Google Drive): ...
+Paso 2 (Descargar PDF y respaldo JSON): ...
+Paso 3 (Subir ambos archivos a Google Classroom): ...
+Paso 4 (Cerrar sesión de Google en Q4OS): ..."></textarea>
+
+      <div class="image-upload-box">
+        <label class="field-label" style="margin-top:0;" for="file-act5">Evidencia visual / Captura de pantalla de tu archivo PDF abierto o de la entrega lista para enviar.:</label>
+        <input type="file" id="file-act5" accept="image/*" onchange="handleImageUpload(this, 'act5_img')" />
+        <div class="image-preview-container" id="preview-wrap-act5_img">
+          <img id="preview-act5_img" alt="Vista previa Actividad 5" />
+          <button type="button" class="btn-remove-img" onclick="removeImage('act5_img')">Eliminar imagen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PESTAÑA REVISAR ENTREGA -->
+    <section id="tab-revisar" class="tab-panel">
+      <h2 class="section-title">Auditoría Automática de Entrega</h2>
+      <p>Verifica antes de generar tu PDF y archivo JSON que todas las secciones obligatorias estén completas:</p>
+      <ul class="audit-list" id="audit-results"></ul>
+    </section>
+
+    <!-- PESTAÑA RESPALDO / PDF -->
+    <section id="tab-respaldo" class="tab-panel">
+      <h2 class="section-title">Respaldo Digital y Exportación para Google Classroom</h2>
+      <p>Tus avances se guardan automáticamente en este navegador. Utiliza los botones inferiores para descargar tu archivo de respaldo <strong>JSON</strong> y exportar tu documento <strong>PDF</strong> oficial.</p>
+
+      <div class="action-buttons">
+        <button type="button" class="btn-action btn-save" onclick="manualSave()">Guardar ahora</button>
+        <button type="button" class="btn-action btn-json" onclick="downloadJSON()">Descargar respaldo JSON</button>
+        <button type="button" class="btn-action btn-import" onclick="document.getElementById('import-json-file').click()">Importar respaldo JSON</button>
+        <input type="file" id="import-json-file" accept=".json" style="display:none;" onchange="importJSON(this)" />
+        <button type="button" class="btn-action btn-print" onclick="downloadDirectPDF()">DESCARGAR PDF OFICIAL</button>
+        <button type="button" class="btn-action btn-import" onclick="prepareAndPrint()">Imprimir</button>
+      </div>
+
+      <div class="classroom-notice">
+        IMPORTANTE: Para su calificación en Google Classroom, el estudiante debe adjuntar tanto este archivo PDF como su respaldo en formato JSON.
+      </div>
+    </section>
+  </main>
+
+  <div class="save-toast" id="save-toast">✓ Progreso guardado automáticamente</div>
+
+  <script>
+    const STORAGE_KEY = 'IIC_GLCG_TIC_I_B1_S1_Guia_1';
+    const GUIA_META = {"curso":"TIC I","grado":"4to. Bachillerato en Ciencias y Letras con Orientación en Diseño Gráfico","bimestre":"B1","semana":1,"guia":"Guia_1","tema":"Arquitectura del Computador Personal, Sistema Operativo y Gestión de Archivos","competencia":"1. Explica las funciones básicas de un computador personal y su sistema operativo para una correcta operación.","indicadorLogro":"1.1. Identifica las partes principales de un computador personal. (CPU, disco duro, dispositivos comunes de entrada/salida, tipos de memoria) 1.2. Maneja funciones básicas de un computador personal y su sistema operativo para una correcta operación 1.3. Usa el Sistema Operativo para gestionar carpetas (crea, renombra, copia, borra y mueve archivos). 1.4. Utiliza diferentes herramientas de productividad, para generar diversos tipos de documentos. 1.5. Aplica apropiadamente los conceptos básicos asociados con la tecnología informática"};
+    const GUIA_PROMPTS = {"act1_prompt":"Actividad 1: Explorando mi Computadora en el Laboratorio (Q4OS): En la computadora con sistema Q4OS que estás usando en el laboratorio, revisa qué componentes tiene (abre el Centro de Control / Información del Sistema o escribe \"lscpu\" y \"free -h\" en la terminal). Explica con tus propias palabras para qué sirven 5 partes principales que identificaste (procesador, memoria RAM, disco duro, monitor y teclado/ratón) y sube una captura de pantalla donde se vean esos datos.","act1_puntos":2,"act2_prompt":"Actividad 2: Practicando Atajos y Herramientas en Q4OS: Pon a prueba 4 acciones básicas en tu computadora del laboratorio: 1) Abrir el gestor de archivos de Q4OS, 2) Crear y cambiar el nombre a una carpeta con la tecla F2, 3) Abrir el monitor de procesos (Ctrl + Esc) y 4) Tomar una captura de pantalla. Describe qué teclas o pasos usaste en cada una y qué ocurrió en la pantalla.","act2_puntos":2,"act3_prompt":"Actividad 3: ¿Guardar en la Computadora o en Google Drive?: Compara guardar tus trabajos en el disco local de la computadora del laboratorio frente a guardarlos en Google Drive. Escribe 3 diferencias prácticas: a) qué pasa si en la siguiente clase te sientas en otra máquina, b) qué ocurre con tus archivos si se reinicia el equipo, y c) qué ventajas te da trabajar en línea con las herramientas de Google.","act3_puntos":2,"act4_prompt":"Actividad 4: Taller Práctico de Organización de Carpetas y Archivos: Ingresa a tu Google Drive en el navegador de Q4OS, crea una carpeta principal llamada \"4to_Baco_TuNombre\" con 3 subcarpetas (\"Documentos\", \"Imagenes\" y \"Practicas\"), elabora un archivo de evidencia aplicando lo aprendido en la semana, expórtalo en PDF y escribe aquí el procedimiento paso a paso.","act4_puntos":2,"act5_prompt":"Actividad 5: Revisión Final y Entrega Segura en Google Classroom: Antes de terminar la clase en una computadora compartida del laboratorio, escribe 4 pasos ordenados que debes cumplir para asegurarte de que tu guía quede respaldada en Google Drive, descargada en PDF + JSON, subida a Google Classroom y que tu cuenta de Google quede cerrada en el navegador.","act5_puntos":2};
+    let appState = {
+      meta: GUIA_META,
+      student: { carne: '', nombre: '' },
+      guia_fecha: '',
+      ...GUIA_PROMPTS,
+      act1_text: '', act1_img: '',
+      act2_text: '', act2_img: '',
+      act3_text: '', act3_img: '',
+      act4_text: '', act4_img: '',
+      act5_text: '', act5_img: ''
+    };
+
+    function loadState() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        } catch (e) {
+          console.error('Error al leer localStorage', e);
+        }
+      }
+
+      if (!appState.guia_fecha) {
+        const today = new Date().toISOString().split('T')[0];
+        appState.guia_fecha = today;
+      }
+
+      document.querySelectorAll('[data-save]').forEach(el => {
+        const key = el.getAttribute('data-save');
+        if (appState[key] !== undefined) {
+          el.value = appState[key];
+        }
+      });
+
+      ['act1_img', 'act2_img', 'act3_img', 'act4_img', 'act5_img'].forEach(imgKey => {
+        renderImagePreview(imgKey, appState[imgKey]);
+      });
+
+      if (appState.student && appState.student.nombre && appState.student.carne) {
+        document.getElementById('lock-screen').style.display = 'none';
+        updateStudentUI();
+      } else {
+        openLockScreen();
+      }
+
+      updateCompletionStatus();
+    }
+
+    function saveState(showToast = true) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      updateCompletionStatus();
+      if (showToast) {
+        const toast = document.getElementById('save-toast');
+        toast.classList.add('show');
+        clearTimeout(window.toastTimer);
+        window.toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+    }
+
+    function manualSave() {
+      saveState(true);
+    }
+
+    function unlockGuide(e) {
+      if (e) e.preventDefault();
+      const carneVal = (document.getElementById('st-carne').value || '').trim();
+      const nombreVal = (document.getElementById('st-nombre').value || '').trim();
+      if (!carneVal || !nombreVal) {
+        alert('Por favor ingresa tu Clave/Carné y Nombre Completo.');
+        return;
+      }
+      appState.student = { carne: carneVal, nombre: nombreVal };
+      document.getElementById('lock-screen').style.display = 'none';
+      updateStudentUI();
+      saveState(true);
+    }
+    document.getElementById('student-form').addEventListener('submit', unlockGuide);
+    if (false) document.getElementById('student-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      appState.student = {
+        carne: document.getElementById('st-carne').value.trim(),
+        nombre: document.getElementById('st-nombre').value.trim()
+      };
+      document.getElementById('lock-screen').style.display = 'none';
+      updateStudentUI();
+      saveState(true);
+    });
+
+    function openLockScreen() {
+      document.getElementById('st-carne').value = appState.student.carne || '';
+      document.getElementById('st-nombre').value = appState.student.nombre || '';
+      document.getElementById('lock-screen').style.display = 'flex';
+    }
+
+    function updateStudentUI() {
+      const { carne, nombre } = appState.student;
+      document.getElementById('header-student-info').innerHTML =
+        '<strong>' + nombre + '</strong> | Carné/Clave: ' + carne;
+      document.getElementById('print-nombre').textContent = nombre;
+      document.getElementById('print-carne').textContent = carne;
+      document.getElementById('print-fecha').textContent = appState.guia_fecha || 'Sin fecha';
+      const cleanNameTitle = (nombre || 'Estudiante').trim().replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+/g, '_');
+      const cleanCarneTitle = (carne || 'SinCarne').trim().replace(/[^a-zA-Z0-9-]+/g, '_');
+      document.title = 'Guia_1_TIC_I_B1_' + cleanCarneTitle + '_' + cleanNameTitle;
+    }
+
+    document.querySelectorAll('[data-save]').forEach(el => {
+      el.addEventListener('input', function() {
+        const key = this.getAttribute('data-save');
+        appState[key] = this.value;
+        if (key === 'guia_fecha') updateStudentUI();
+        saveState(true);
+      });
+    });
+
+    function handleImageUpload(input, stateKey) {
+      const file = input.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_SIZE = 800;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > MAX_SIZE) {
+              height = Math.round((height * MAX_SIZE) / width);
+              width = MAX_SIZE;
+            }
+          } else {
+            if (height > MAX_SIZE) {
+              width = Math.round((width * MAX_SIZE) / height);
+              height = MAX_SIZE;
+            }
+          }
+
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          appState[stateKey] = compressedDataUrl;
+          renderImagePreview(stateKey, compressedDataUrl);
+          saveState(true);
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderImagePreview(stateKey, dataUrl) {
+      const wrap = document.getElementById('preview-wrap-' + stateKey);
+      const img = document.getElementById('preview-' + stateKey);
+      if (dataUrl) {
+        img.src = dataUrl;
+        wrap.style.display = 'block';
+      } else {
+        img.src = '';
+        wrap.style.display = 'none';
+      }
+    }
+
+    function removeImage(stateKey) {
+      appState[stateKey] = '';
+      renderImagePreview(stateKey, '');
+      const fileInput = document.getElementById('file-' + stateKey.replace('_img', ''));
+      if (fileInput) fileInput.value = '';
+      saveState(true);
+    }
+
+    const TAB_ORDER = ['tab-teoria', 'tab-act1', 'tab-act2', 'tab-act3', 'tab-act4', 'tab-act5', 'tab-revisar', 'tab-respaldo'];
+    function goTab(tabId) {
+      const btn = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+      if (btn) btn.click();
+      window.scrollTo({ top: 180, behavior: 'smooth' });
+    }
+    function goNextTab() {
+      saveState(true);
+      const activeBtn = document.querySelector('.tab-btn.active');
+      const currentId = activeBtn ? activeBtn.getAttribute('data-tab') : 'tab-teoria';
+      const nextIdx = TAB_ORDER.indexOf(currentId) + 1;
+      if (nextIdx < TAB_ORDER.length) goTab(TAB_ORDER[nextIdx]);
+    }
+    function goNextTab() {
+      saveState(true);
+      const activeBtn = document.querySelector('.tab-btn.active');
+      const currentId = activeBtn ? activeBtn.getAttribute('data-tab') : 'tab-teoria';
+      const nextIdx = TAB_ORDER.indexOf(currentId) + 1;
+      if (nextIdx < TAB_ORDER.length) goTab(TAB_ORDER[nextIdx]);
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+        const targetId = this.getAttribute('data-tab');
+        document.getElementById(targetId).classList.add('active');
+        if (targetId === 'tab-revisar') runAudit();
+      });
+    });
+
+    function isActivityComplete(num) {
+      const text = (appState['act' + num + '_text'] || '').trim();
+      const img = Boolean(appState['act' + num + '_img']);
+      return text.length >= 40 && img;
+    }
+
+    function updateCompletionStatus() {
+      for (let i = 1; i <= 5; i++) {
+        const complete = isActivityComplete(i);
+        const dot = document.getElementById('dot-act' + i);
+        const badge = document.getElementById('badge-act' + i);
+        if (complete) {
+          dot.classList.add('done');
+          badge.textContent = 'COMPLETO';
+          badge.className = 'badge-status badge-complete';
+        } else {
+          dot.classList.remove('done');
+          badge.textContent = 'PENDIENTE';
+          badge.className = 'badge-status badge-pending';
+        }
+      }
+    }
+
+    function runAudit() {
+      const list = document.getElementById('audit-results');
+      list.innerHTML = '';
+
+      const checks = [
+        {
+          label: 'Identificación del estudiante (Nombre y Carné/Clave)',
+          ok: Boolean(appState.student.nombre && appState.student.carne)
+        },
+        {
+          label: 'Fecha de entrega seleccionada en el calendario',
+          ok: Boolean(appState.guia_fecha)
+        }
+      ];
+
+      for (let i = 1; i <= 5; i++) {
+        const hasText = isActivityComplete(i);
+        const hasImg = Boolean(appState['act' + i + '_img']);
+        checks.push({
+          label: 'Actividad ' + i + ': Desarrollo escrito ' + (hasImg ? '+ Evidencia gráfica adjunta' : '(Sin imagen adjunta)'),
+          ok: hasText
+        });
+      }
+
+      checks.forEach(item => {
+        const li = document.createElement('li');
+        li.className = 'audit-item ' + (item.ok ? 'audit-ok' : 'audit-warn');
+        li.innerHTML = '<span>' + item.label + '</span><strong>' + (item.ok ? '✅ COMPLETO' : '⚠️ PENDIENTE') + '</strong>';
+        list.appendChild(li);
+      });
+    }
+
+    function downloadJSON() {
+      saveState(false);
+      const exportPayload = {
+        meta: GUIA_META,
+        ...GUIA_PROMPTS,
+        ...appState
+      };
+      const dataStr = JSON.stringify(exportPayload, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const cleanName = (appState.student.nombre || 'Estudiante').replace(/[^a-zA-Z0-9]/g, '_');
+      a.href = url;
+      a.download = 'Guia_1_TIC_I_B1_' + cleanName + '.json';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(input) {
+      const file = input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          appState = { ...appState, ...imported };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          loadState();
+          runAudit();
+          alert('Respaldo JSON importado correctamente.');
+        } catch (err) {
+          alert('El archivo seleccionado no es un respaldo JSON válido.');
+        }
+      };
+      reader.readAsText(file);
+      input.value = '';
+    }
+
+    function prepareAndPrint() {
+      updateStudentUI();
+      saveState(false);
+      const originalTitle = document.title;
+      const cleanName = (appState.student.nombre || 'Estudiante').trim().replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+/g, '_');
+      const cleanCarne = (appState.student.carne || 'SinCarne').trim().replace(/[^a-zA-Z0-9-]+/g, '_');
+      document.title = 'Guia_1_TIC_I_B1_' + cleanCarne + '_' + cleanName;
+      window.print();
+      setTimeout(() => { document.title = originalTitle; }, 1000);
+    }
+
+        async function downloadDirectPDF() {
+      updateStudentUI();
+      saveState(false);
+      const cleanName = (appState.student.nombre || 'Estudiante').trim().replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚñÑ]+/g, '_');
+      const cleanCarne = (appState.student.carne || 'SinCarne').trim().replace(/[^a-zA-Z0-9-]+/g, '_');
+      const fileName = document.title + '.pdf';
+
+      if (!window.html2pdf) {
+        try {
+          await new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+          });
+        } catch (e) {
+          prepareAndPrint();
+          return;
+        }
+      }
+
+      const panels = document.querySelectorAll('.tab-panel');
+      const prevDisplays = [];
+      panels.forEach((p, idx) => {
+        prevDisplays[idx] = p.style.display;
+        if (p.id !== 'tab-revisar' && p.id !== 'tab-respaldo') {
+          p.style.display = 'block';
+        }
+      });
+      document.getElementById('print-official-header').style.display = 'block';
+
+      const element = document.querySelector('main.container');
+      const opt = {
+        margin: [10, 10, 10, 10],
+        filename: fileName,
+        image: { type: 'jpeg', quality: 0.92 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'letter', orientation: 'portrait' }
+      };
+
+      try {
+        await window.html2pdf().set(opt).from(element).save();
+      } finally {
+        panels.forEach((p, idx) => { p.style.display = prevDisplays[idx]; });
+        document.getElementById('print-official-header').style.display = '';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', loadState);
+  </script>
+</body>
+</html>
